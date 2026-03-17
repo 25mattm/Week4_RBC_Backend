@@ -1,0 +1,22 @@
+Part 3
+
+1)
+READ UNCOMMITTED allows a transaction to read data that has been modified by
+another transaction but not yet committed. the transfer
+could read a balance that is about to be rolled back, potentially approving a
+transfer based on funds that never actually existed. This is called a dirty
+read and is completely unacceptable in financial systems.
+
+2) 
+REPEATABLE READ ensures that if a transaction reads a row twice, it sees the
+same value both times, even if another transaction modifies it in between.
+This prevents non-repeatable reads, where a balance check at the start of a
+transfer could return a different value than a second check later in the same
+transaction, leading to inconsistent decisions.
+
+3) 
+SERIALIZABLE is the strictest isolation level it forces transactions to
+execute as if they were running one at a time, completely eliminating phantom
+reads and race conditions. this requires aggressive locking, which
+means transactions must wait for each other to complete. Under high concurrency
+this creates bottlenecks, reduces throughput, and increases response times.

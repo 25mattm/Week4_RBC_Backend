@@ -1,0 +1,25 @@
+Part 4
+
+1)
+Transactions wrap all balance updates and ledger insertions into a single atomic
+unit. Combined with row-level locking, a transaction
+prevents other requests from reading or modifying the same account rows until
+the current transaction commits. This ensures that concurrent transfers cannot
+both read the same stale balance and independently approve operations that
+should have been rejected.
+
+2)
+Connection pooling maintains a set of pre-established database connections that
+are reused across requests rather than opening a new connection for each one.
+When 100 users attempt transfers simultaneously, pooling allows requests to
+efficiently share a fixed number of connections. Without pooling, the overhead
+of creating 100 new connections would significantly slow the system and could
+exhaust MySQL's connection limit entirely.
+
+3)
+Without transaction management, a failure mid-transfer could leave balances
+updated but ledger entries missing, or debit one account without crediting the
+other corrupting financial data with no way to recover. Without connection
+pooling, high concurrency would cause connection exhaustion, extreme latency,
+and cascading failures as MySQL rejects new connections. Together, the absence
+of both would make the system completely unreliable in any real-world scenario.

@@ -1,0 +1,18 @@
+Part 1
+
+1)
+Request A and Request B read account 12 balance as 100 before either
+update is written. Request A sees 100 then subtracts 80 and writes 20.
+Request B also sees 100, subtracts 50 and writes 50. the balance could be 
+20 or 50 depending which is written last, the correct balance
+should be negative 30, the second transfer should not have happened.
+
+2)
+this is a race condition. they read the same stale and overwrite eachother
+causing one update to be lost.
+
+3)
+they are done in seperate steps with no transaction wrapping and no
+row level locking. this allows two concurent requests producing a 
+incosistent final state.
+
